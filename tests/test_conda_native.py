@@ -59,6 +59,19 @@ class CondaNativeOwnership(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "does not match the locked archive"):
             ownership(self.spec)
 
+    def test_header_can_belong_to_a_separate_locked_package(self):
+        header = "include/sample.h"
+        dev = dict(
+            self.record, name="sample-devel", fn="sample-devel-1-test.conda",
+            sha256="2" * 64, files=[header],
+        )
+        self.write_record("sample", dict(self.record, files=self.record["files"][:-1]))
+        self.write_record("sample-devel", dev)
+        self.spec["packages"]["sample-devel"] = {"filename": dev["fn"], "sha256": dev["sha256"]}
+        self.spec["targets"]["library"]["headers"][header] = "sample-devel"
+        receipt = ownership(self.spec)
+        self.assertEqual(receipt["targets"]["library"][header]["owner"], "sample-devel")
+
     def test_physical_file_has_competing_owner(self):
         self.write_record("foreign", dict(self.record, name="foreign", files=["lib/libsample.so.1"]))
         with self.assertRaisesRegex(ValueError, "not exclusively owned"):

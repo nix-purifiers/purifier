@@ -894,6 +894,21 @@ and ABI. The native integration check compiles one library and calls it from
 both Python ctypes and Java JNI; the WebJar check reads an asset from a real
 Java classpath.
 
+#### `condaNativeProjections`
+
+Conda and Pixi builders can project shared libraries from an installed prefix
+with the archive identity from their native lock. Supply `producer`, `system`,
+`runCommand`, and `python3`. Pass `lockedPackages` keyed by package name with
+`filename` and hexadecimal `sha256` fields. Each target names an `owner` and
+a prefix-relative `library`. Optional `headers` map relative paths to their
+locked owners, including headers from a separate development package.
+
+The helper verifies the installed `conda-meta` archive identity and exclusive
+ownership of the selected paths and their resolved files. It delegates ABI
+validation and the native, Python FFI, and Java FFI catalogs to
+`nativeProjections`. The catalog includes a receipt with installed file
+digests. Libraries and headers remain at their original installed paths.
+
 #### `resourceProjections`
 
 `resourceProjections` makes explicitly selected built outputs usable as a
