@@ -259,8 +259,11 @@ in
       ''
         mkdir -p tools tests
         cp ${../tools/cross_type.py} tools/cross_type.py
+        cp ${../tools/conda_native.py} tools/conda_native.py
         cp ${./test_cross_type.py} tests/test_cross_type.py
+        cp ${./test_conda_native.py} tests/test_conda_native.py
         python -B tests/test_cross_type.py
+        PYTHONPATH=tools python -B tests/test_conda_native.py
         touch $out
       '';
   npm-input-selection =
