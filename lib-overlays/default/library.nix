@@ -22,6 +22,7 @@
   jvmProjections = import ./jvm-projections.nix { inherit lib; };
   webjarProjections = import ./webjar-projections.nix { inherit lib; };
   nativeProjections = import ./native-projections.nix { inherit lib; };
+  condaNativeProjections = import ./conda-native-projections.nix { inherit lib; };
   nativeTargetProjections = import ./native-target-projections.nix { inherit lib; };
   wasmProjections = import ./wasm-projections.nix { inherit lib; };
   resourceProjections = import ./resource-projections.nix { inherit lib; };
